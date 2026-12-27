@@ -14,10 +14,16 @@ class RequestError extends Error {
 function checkOrigin(request: Request) {
   const configured = process.env.SITE_URL;
   if (process.env.NODE_ENV === "production" && !configured) throw new RequestError(503, "Service unavailable.");
-  let expected: string;
-  try { expected = new URL(configured || request.url).origin; }
-  catch { throw new RequestError(503, "Service unavailable."); }
-  if (request.headers.get("origin") !== expected) throw new RequestError(403, "Request origin is not allowed.");
+  let allowed: string[];
+  try {
+    allowed = [new URL(configured || request.url).origin];
+    for (const value of (process.env.ADDITIONAL_ALLOWED_ORIGINS || "").split(",").map(v => v.trim()).filter(Boolean)) {
+      const url = new URL(value);
+      if (url.protocol !== "https:" || url.username || url.password || url.pathname !== "/" || url.search || url.hash) throw new Error("Invalid origin");
+      allowed.push(url.origin);
+    }
+  } catch { throw new RequestError(503, "Service unavailable."); }
+  if (!allowed.includes(request.headers.get("origin") || "")) throw new RequestError(403, "Request origin is not allowed.");
 }
 
 async function readLimitedJson(request: Request): Promise<unknown> {
