@@ -6,6 +6,7 @@ import { organizationData } from "@/lib/seo";
 import "./globals.css";
 import "./studio.css";
 import "./studies.css";
+import "./experience.css";
 
 const siteUrl = process.env.SITE_URL;
 export const metadata: Metadata = {

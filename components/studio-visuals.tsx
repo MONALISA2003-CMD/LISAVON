@@ -7,6 +7,7 @@ import type { Experience } from "@/lib/service-experiences";
 import { experiences } from "@/lib/service-experiences";
 import { groups, services } from "@/lib/catalog";
 import { serviceGuides } from "@/lib/service-guide";
+import { ProcessLab } from "./process-lab";
 
 const studioViews = [
   { word: "AI", title: "AI & Automation", copy: "Give your team time back with connected workflows and useful assistants.", anchor: "ai" },
@@ -138,6 +139,7 @@ export function CapabilityIndex({ artworks }: { artworks: ReactNode[] }) {
       <div><p className="eyebrow">Service area 0{active + 1}</p><h3>{view.title}</h3><p>{view.copy}</p></div>
     </div>
     {artworks[active]}
+    <ProcessLab key={active} area={active} />
     <div className="explorer-services">
       {services.filter(s => s.group === view.title).map((service, i) => {
         const guide = serviceGuides[service.slug];
