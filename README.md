@@ -71,3 +71,9 @@ The web service runs migrations before deployment. The worker may start before t
 - `prisma/` contains the schema and versioned migrations.
 - `worker/` processes the notification outbox.
 - `tests/` contains unit, database and browser tests.
+
+## Live hosting
+
+Production uses Vercel for the frontend, Render for the API, and Neon for PostgreSQL. Both hosts track the GitHub `main` branch. Vercel requires `BACKEND_URL` and `SITE_URL`. Render requires `DATABASE_URL`, `RATE_LIMIT_SECRET`, `SITE_URL` and `RUN_MIGRATIONS=1`. Store credentials in the hosting secret managers. Never commit `.env` files or database URLs containing real passwords.
+
+The Render `/api/ready` endpoint checks database connectivity and required tables. After a deployment, verify the frontend and submit a controlled test inquiry when notification processing is configured.

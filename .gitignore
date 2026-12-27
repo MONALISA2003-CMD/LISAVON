@@ -11,3 +11,9 @@ test-results/
 .npm-cache/
 next-env.d.ts
 *.tsbuildinfo
+
+# Credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
