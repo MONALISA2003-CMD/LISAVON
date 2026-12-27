@@ -6,7 +6,7 @@
       <stop stop-color="#202E3A"/><stop offset=".55" stop-color="#17212B"/><stop offset="1" stop-color="#101A24"/>
     </linearGradient>
     <linearGradient id="paper" x2=".85" y2="1">
-      <stop stop-color="#FFFCF5"/><stop offset=".56" stop-color="#F5F2EA"/><stop offset="1" stop-color="#E8E3D8"/>
+      <stop stop-color="#FFFAF0"/><stop offset=".56" stop-color="#F3ECDD"/><stop offset="1" stop-color="#E0D5C4"/>
     </linearGradient>
     <linearGradient id="metal" x2="0" y2="1">
       <stop stop-color="#D4D6D3"/><stop offset=".5" stop-color="#9AA2A6"/><stop offset="1" stop-color="#58646D"/>

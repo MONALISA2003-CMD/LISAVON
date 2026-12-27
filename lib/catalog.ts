@@ -15,7 +15,7 @@ export const services: Service[] = [
     slug: "ai-automation",
     group: "AI & Automation",
     title: "AI & Workflow Automation",
-    summary: "Reduce repetitive work with practical AI integrations and connected workflows.",
+    summary: "Give your team time back by connecting routine tasks, from receiving an inquiry to reviewing and sending a reply.",
     challenge: "Manual data entry, reporting and following up on routine tasks take time away from serving customers.",
     deliverables: ["Workflow discovery and automation plan", "Integrated AI or workflows built around business rules", "Human review points, testing and handover"],
     outcome: "A documented workflow with clear ownership and measurable steps to improve over time."
@@ -24,7 +24,7 @@ export const services: Service[] = [
     slug: "rag-assistants",
     group: "AI & Automation",
     title: "RAG & Knowledge Systems",
-    summary: "Build assistants that answer questions using approved business knowledge.",
+    summary: "Help staff find answers in your policies, manuals and product documents, with a link back to the source.",
     challenge: "Important answers are spread across documents, leaving teams searching for the latest information.",
     deliverables: ["Document ingestion and retrieval pipeline", "Answers with source references and access controls", "Evaluation set, limitations and maintenance guidance"],
     outcome: "A tested knowledge assistant grounded in the documents your organization approves."
@@ -33,7 +33,7 @@ export const services: Service[] = [
     slug: "ai-assistants",
     group: "AI & Automation",
     title: "AI Assistants",
-    summary: "Give customers and staff a helpful conversational entry point to approved information and tools.",
+    summary: "Answer common questions using information you approve, and bring in a person when the conversation needs one.",
     challenge: "Teams answer the same questions repeatedly, while complex requests still need a person.",
     deliverables: ["Conversation design and approved knowledge", "Connections to selected tools with human handoff", "Quality testing and support guidance"],
     outcome: "An assistant with defined boundaries and a clear route to a person when needed."
@@ -42,8 +42,8 @@ export const services: Service[] = [
     slug: "web-development",
     group: "Software Engineering",
     title: "Web Development",
-    summary: "Create fast, accessible websites and web applications built around your business.",
-    challenge: "An unclear or slow website makes it difficult for visitors to understand your offer and contact you.",
+    summary: "Give customers a website that makes it easy to explore your services, find answers and get in touch.",
+    challenge: "When a site takes too long to load or makes contact details hard to find, visitors may leave before they get in touch.",
     deliverables: ["Responsive website or web application", "Accessible interfaces and search foundations", "Deployment, documentation and support options"],
     outcome: "A maintainable web experience with clear paths to inquiry or action."
   },
@@ -51,8 +51,8 @@ export const services: Service[] = [
     slug: "mobile-apps",
     group: "Software Engineering",
     title: "Mobile App Development",
-    summary: "Design and build mobile experiences for customers and internal teams.",
-    challenge: "Customers and staff need reliable access to services while away from a desktop.",
+    summary: "Build an app that helps people book, shop or get everyday work done from their phones.",
+    challenge: "Customers and staff often need to get things done while they are on the move.",
     deliverables: ["Discovery and mobile interface design", "Android and iOS implementation scoped to your needs", "Testing, release preparation and maintenance plan"],
     outcome: "A tested mobile application with a clear release and support plan."
   },
@@ -60,8 +60,8 @@ export const services: Service[] = [
     slug: "business-systems",
     group: "Software Engineering",
     title: "Business Systems & APIs",
-    summary: "Connect operations with custom systems, dashboards and integrations.",
-    challenge: "Disconnected spreadsheets and tools make it hard to track work and trust shared data.",
+    summary: "Bring orders, stock and team activity together in a workspace built for your business.",
+    challenge: "When each team keeps its own spreadsheet, it can be hard to tell which stock count or order status is current.",
     deliverables: ["Requirements and system architecture", "Custom CRM, inventory or operational workflows", "APIs, access by role and handover documentation"],
     outcome: "A system designed around your actual processes and integration requirements."
   },
@@ -69,7 +69,7 @@ export const services: Service[] = [
     slug: "api-development",
     group: "Software Engineering",
     title: "API Development & Integration",
-    summary: "Connect the systems your business depends on with documented, secure integrations.",
+    summary: "Help your tools share information securely, from an online order to the stock record behind it.",
     challenge: "When tools cannot exchange data reliably, teams repeat work and records drift apart.",
     deliverables: ["API contracts and integration design", "Authentication, validation and error handling", "Documentation, tests and monitoring guidance"],
     outcome: "Connected systems with clear ownership of data and a plan for handling failures."
@@ -78,7 +78,7 @@ export const services: Service[] = [
     slug: "seo",
     group: "Digital Growth",
     title: "Search Engine Optimization",
-    summary: "Improve search foundations with technical audits and useful content.",
+    summary: "Help people find your business when they search for the services you offer.",
     challenge: "Potential customers struggle to discover your services in search results.",
     deliverables: ["Technical SEO and page content audit", "Prioritized content and internal linking plan", "Search performance reporting and recommendations"],
     outcome: "A measurable search improvement plan with transparent priorities and reporting."
@@ -87,7 +87,7 @@ export const services: Service[] = [
     slug: "social-media",
     group: "Digital Growth",
     title: "Social Media Marketing",
-    summary: "Plan content and campaigns around the audiences you want to reach.",
+    summary: "Share stories, offers and updates that give your audience a reason to engage with your business.",
     challenge: "Inconsistent publishing and unclear goals make social activity difficult to evaluate.",
     deliverables: ["Audience and channel strategy", "Content calendar and campaign assets", "Reporting on agreed engagement and conversion measures"],
     outcome: "A practical publishing and measurement process aligned with your business goals."
@@ -96,7 +96,7 @@ export const services: Service[] = [
     slug: "paid-search",
     group: "Digital Growth",
     title: "Search & Paid Advertising",
-    summary: "Reach prospective customers through focused paid search and digital campaigns.",
+    summary: "Put relevant ads in front of people looking for your services and follow their journey to an inquiry.",
     challenge: "Advertising spend is difficult to justify without clear targeting and conversion tracking.",
     deliverables: ["Campaign and audience planning", "Landing page and conversion tracking review", "Budget monitoring and performance reporting"],
     outcome: "A campaign plan with agreed budgets, measurable goals and regular review."

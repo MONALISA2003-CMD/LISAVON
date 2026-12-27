@@ -85,3 +85,23 @@
   .route-draw { animation: none; }
 }
 .explorer-intro { grid-template-columns: 1fr; }
+.interactive-study { background: radial-gradient(ellipse at 18% 10%, #42606B 0, transparent 48%), radial-gradient(ellipse at 90% 90%, #354957 0, transparent 50%), #17212B; }
+.web-variant-0 .web-nav { background: #E7EBDD; color: #294B39; }
+.web-variant-0 .photo-landscape { background-image: linear-gradient(90deg,#182B24BC,transparent), url('/visuals/photos/landscape.webp'); }
+.web-variant-1 .web-nav { background: #E7D8C9; color: #49332B; }
+.web-variant-1 .web-copy { background: #E9D8C7; }
+.web-variant-2 .web-nav { background: #D5E3E8; color: #234457; }
+.web-variant-2 .web-body { background: linear-gradient(130deg,#F5F2EA,#B9D2D9); }
+.mini-phone { background: linear-gradient(155deg,#FFFCF5,#E2EAE6); border-color: #354952; }
+.mini-phone span { background: #D3E4D8; color: #264638; }
+.route-map { background: #DFE7D8; }
+.social-review { background: #E5EDE5; }
+.social-0 { background: #F4E4D8; }
+.social-1 { background: #E1EAF3; }
+.social-2 { background: #E2E9E7; }
+.social-3 { background: #E8DDE8; }
+.product-system { background: linear-gradient(140deg,#F8F3E8,#DCE8DF); }
+.web-stage, .social-stage, .ride-stage { animation: study-enter .45s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .web-stage, .social-stage, .ride-stage { animation: none; }
+}

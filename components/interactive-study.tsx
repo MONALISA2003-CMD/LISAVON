@@ -35,7 +35,9 @@ function WebPreview({ index, compact = false }: { index: number; compact?: boole
 
 function RouteMap({ step }: { step: number }) {
   return <svg className="route-map" viewBox="0 0 250 150" role="img" aria-label="Illustrative route from Kampala Road to Acacia Mall">
-    <rect width="250" height="150" fill="#D5DFD5" />
+    <rect width="250" height="150" fill="#DDE5D8" />
+    <path d="M0 0H75L54 32 0 22Z M180 0H250V28L215 33Z M0 119L45 132 59 150H0Z" fill="#AEC9AE" />
+    <path d="M82 0L124 0 133 37 91 46Z M155 85L199 75 213 113 170 126Z M92 106L132 98 143 143 108 150Z" fill="#C9D1C5" />
     <path d="M0 42L250 86M0 112L250 40M40 0L88 150M143 0L170 150M217 0L230 150" stroke="#F8F5ED" strokeWidth="9" fill="none" />
     <path d="M31 121L70 85 130 96 195 36" stroke="#526D91" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" className={step ? "route-draw" : ""} />
     <circle cx="31" cy="121" r="6" fill="#526D91" /><circle cx="195" cy="36" r="7" fill="#698C7D" stroke="#F5F2EA" strokeWidth="2" />
