@@ -44,16 +44,75 @@ model Submission {
   contactPreference String @default("email")
   noticeVersion String @default("v1")
   isSynthetic Boolean @default(false)
+  campaign    String?
   status      SubmissionStatus @default(NEW)
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @default(now()) @updatedAt
   notification NotificationJob?
   receipt RequestReceipt?
   changes StatusChange[]
+  activities SalesActivity[]
 
   @@index([createdAt])
   @@index([status, createdAt])
   @@index([isSynthetic, createdAt])
+  @@index([campaign, createdAt])
+}
+
+enum SalesActivityKind {
+  DISCOVERY_HELD
+  SIGNED
+  PAYMENT_RECEIVED
+}
+
+enum GrowthPriority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum GrowthActionStatus {
+  OPEN
+  ACTIVE
+  DONE
+  DROPPED
+}
+
+model GrowthReview {
+  weekStart   DateTime @id @db.Date
+  clicks      Int?
+  impressions Int?
+  observations String
+  operator    String
+  updatedAt   DateTime @updatedAt
+}
+
+model GrowthAction {
+  id          String             @id @default(uuid()) @db.Uuid
+  title       String
+  priority    GrowthPriority
+  status      GrowthActionStatus @default(OPEN)
+  dueDate     DateTime           @db.Date
+  operator    String
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@index([status, dueDate])
+}
+
+model SalesActivity {
+  id           String            @id @default(uuid()) @db.Uuid
+  submissionId String            @db.Uuid
+  submission   Submission        @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  kind         SalesActivityKind
+  occurredAt   DateTime
+  amount       Decimal?          @db.Decimal(18, 2)
+  currency     String?
+  operator     String
+  createdAt    DateTime          @default(now())
+
+  @@unique([submissionId, kind, occurredAt])
+  @@index([occurredAt, kind])
 }
 
 model RequestReceipt {

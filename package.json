@@ -17,6 +17,7 @@
     "start": "node scripts/start.mjs",
     "worker": "tsx --env-file-if-exists=.env worker/notifications.ts",
     "leads": "tsx --env-file-if-exists=.env scripts/leads.ts",
+    "growth": "tsx --env-file-if-exists=.env scripts/growth.ts",
     "release:check": "node scripts/release-check.mjs",
     "quality:performance": "node scripts/performance.mjs",
     "quality:restore": "tsx --env-file-if-exists=.env scripts/restore-check.ts",

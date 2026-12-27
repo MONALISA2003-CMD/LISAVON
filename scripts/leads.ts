@@ -72,7 +72,8 @@ async function main() {
     case "retention": {
       const days = z.coerce.number().int().min(1).max(3650).parse(process.env.LEAD_RETENTION_DAYS);
       const cutoff = new Date(Date.now() - days * 86_400_000);
-      const where: Prisma.SubmissionWhereInput = { isSynthetic: false, createdAt: { lt: cutoff }, status: { in: ["WON", "LOST", "SPAM"] } };
+      const where: Prisma.SubmissionWhereInput = { isSynthetic: false, createdAt: { lt: cutoff },
+        status: { in: ["WON", "LOST", "SPAM"] }, activities: { none: {} } };
       const count = await db.submission.count({ where });
       if (args[0] !== "--confirm") return print({ cutoff, eligible: count, deleted: 0 });
       operator();

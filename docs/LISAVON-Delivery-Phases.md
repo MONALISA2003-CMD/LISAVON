@@ -83,6 +83,8 @@ The release procedure, automated checks and outstanding owner decisions are reco
 
 ## 8. Phase 6 — First 30 days
 
+The operating plan, campaign links and reporting commands are in [Phase 6 growth operations](PHASE-6-GROWTH.md).
+
 **Owner** Founder
 
 - Review inquiries and follow up on working days.

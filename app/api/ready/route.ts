@@ -10,6 +10,10 @@ export async function GET() {
     await db.$queryRaw`SELECT 1 FROM "OpsAlert" LIMIT 0`;
     await db.$queryRaw`SELECT 1 FROM "StatusChange" LIMIT 0`;
     await db.$queryRaw`SELECT 1 FROM "MetricEvent" LIMIT 0`;
+    await db.$queryRaw`SELECT "campaign" FROM "Submission" LIMIT 0`;
+    await db.$queryRaw`SELECT 1 FROM "SalesActivity" LIMIT 0`;
+    await db.$queryRaw`SELECT 1 FROM "GrowthReview" LIMIT 0`;
+    await db.$queryRaw`SELECT 1 FROM "GrowthAction" LIMIT 0`;
     return Response.json({ status: "ready", database: "connected" }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return Response.json({ status: "unavailable", database: "unavailable" }, { status: 503, headers: { "Cache-Control": "no-store" } });

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { services, tracks } from "@/lib/catalog";
 import { measure } from "@/lib/measurement";
+import { currentCampaign } from "@/lib/campaigns";
 
 export function LeadForm({ mode, selected = "" }: { mode: "inquiry" | "academy"; selected?: string }) {
   const key = useRef<string | null>(null);
@@ -18,6 +19,8 @@ export function LeadForm({ mode, selected = "" }: { mode: "inquiry" | "academy";
     if (busy) return;
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
+    const campaign = currentCampaign();
+    if (campaign) data.campaign = campaign;
     const service = String(data.service || "unspecified");
     if (data.budget === "") delete data.budget;
     key.current ??= crypto.randomUUID();

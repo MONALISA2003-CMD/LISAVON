@@ -1,5 +1,9 @@
 # LISAVON Website Tech Stack
 
+## Phase 6
+
+The existing Next.js, TypeScript, Zod, Prisma and PostgreSQL stack supports published guides, optional campaign attribution and restricted growth reporting. No external analytics service is required. Search Console figures are entered manually after property verification.
+
 ## Phase 4 implementation
 
 The application uses Next.js route handlers, TypeScript, Zod, Prisma and Neon PostgreSQL. A Node worker processes the database outbox and sends through Resend. The same application can run on Render, with optional Vercel API proxying. No analytics vendor or icon library is required. Operational requirements and deployment choices are documented in [Phase 4 operations](PHASE-4-OPERATIONS.md).

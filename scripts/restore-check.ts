@@ -22,7 +22,8 @@ async function main() {
     try {
       const counts = async (client: PrismaClient) => Promise.all([
         client.submission.count(), client.notificationJob.count(), client.requestReceipt.count(),
-        client.statusChange.count(), client.opsAlert.count(), client.metricEvent.count()
+        client.statusChange.count(), client.opsAlert.count(), client.metricEvent.count(),
+        client.salesActivity.count(), client.growthReview.count(), client.growthAction.count()
       ]);
       const [a, b] = await Promise.all([counts(original), counts(restored)]);
       if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error("Restored counts differ.");

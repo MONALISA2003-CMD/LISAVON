@@ -26,7 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div><Link className="footer-brand" href="/">LISAVON</Link><p>Build. Automate. Grow. Learn.</p></div>
         <nav aria-label="Footer navigation">
           <Link href="/services">Services</Link><Link href="/work">Work</Link><Link href="/academy">Academy</Link>
-          <Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link>
+          <Link href="/insights">Insights</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link>
           <Measurement />
         </nav>
       </div>

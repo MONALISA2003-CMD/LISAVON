@@ -5,7 +5,7 @@ import type { InquiryInput, AcademyInput } from "./validation";
 import { isReleaseCheck } from "./release-check";
 
 export const RECEIPT_LIFETIME_MS = 24 * 60 * 60 * 1000;
-export const NOTICE_VERSION = "v2";
+export const NOTICE_VERSION = "v3";
 
 export async function storeLead(key: string, hash: string, kind: SubmissionKind, data: InquiryInput | AcademyInput) {
   return db.$transaction(async tx => {
@@ -30,6 +30,7 @@ export async function storeLead(key: string, hash: string, kind: SubmissionKind,
       phone: inquiry?.phone, country: inquiry?.country, budget: inquiry?.budget,
       contactPreference: inquiry?.contactPreference || "email", noticeVersion: NOTICE_VERSION,
       isSynthetic: !!inquiry && isReleaseCheck(inquiry),
+      campaign: data.campaign,
       notification: { create: {} }
     }, select: { id: true } });
     await tx.requestReceipt.update({ where: { key }, data: { payloadHash: hash, expiresAt, submissionId: lead.id } });

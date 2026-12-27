@@ -1,5 +1,9 @@
 # LISAVON Website Architecture
 
+## Phase 6 growth operations
+
+Public guides use the existing static content and metadata system. A visitor can separately opt in to attach an allowlisted campaign to a submission. The browser keeps the first recognized campaign in session storage while permission remains enabled. The restricted growth CLI reads lead status history, sales activities, weekly search reviews and action records from PostgreSQL. It reports aggregates without contact details. See [Phase 6 growth operations](PHASE-6-GROWTH.md).
+
 ## Phase 4 implementation
 
 Next.js route handlers validate requests and write submissions, notification jobs and expiring request receipts to Neon PostgreSQL. PostgreSQL row locks protect receipt reuse and worker claims. A separate worker process sends email through Resend, retries failures and records durable operator alerts. The restricted command line tool reviews leads and records status changes. An optional first party measurement route accepts only allowlisted events after visitor consent.

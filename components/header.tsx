@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const links = [
-  ["/services", "Services"], ["/work", "Work"], ["/academy", "Academy"], ["/about", "About"]
+  ["/services", "Services"], ["/work", "Work"], ["/academy", "Academy"], ["/insights", "Insights"], ["/about", "About"]
 ];
 
 export function Header() {

@@ -237,6 +237,8 @@ Optimize images, use appropriately sized fonts and avoid unnecessary client Java
 
 ## 14. Measurement specification
 
+Phase 6 adds optional campaign attribution with separate consent, published guides and a restricted growth register for discovery sessions, signed engagements, collected payments, search reviews and improvement actions. See [Phase 6 growth operations](PHASE-6-GROWTH.md).
+
 Phase 4 implements optional first party events with consent stored in the visitor's browser. The database remains authoritative for accepted leads. Operator procedures and remaining release checks are in [Phase 4 operations](PHASE-4-OPERATIONS.md).
 
 | Event | Trigger | Allowed properties |
