@@ -42,6 +42,14 @@ For database integration tests, use a disposable database, run migrations and se
 
 ## Production deployment
 
+### Vercel + Render + Neon
+
+For a split deployment, connect this repository to Vercel as the frontend and run the same Next.js application on Render as the API. Set `BACKEND_URL` on Vercel to the Render HTTPS origin before building. The frontend then proxies the two submission endpoints to Render. Set `SITE_URL` on both platforms to the exact public Vercel origin. Leave `BACKEND_URL` unset on Render.
+
+Set `DATABASE_URL` and a random `RATE_LIMIT_SECRET` of at least 32 characters on Render only. Use a direct Neon connection for `npm run db:deploy` and a pooled connection for application traffic if needed. Run migrations once before accepting traffic. Keep database credentials out of Git and browser-visible environment variables. Configure a separate notification worker with the database URL and verified email provider credentials if email delivery is required.
+
+The existing Render Blueprint below provisions its own PostgreSQL database. For Neon, create the web service separately and supply the Neon URL instead.
+
 The `render.yaml` Blueprint defines a paid web service, worker and PostgreSQL database. Review current costs before creating resources. Connect the repository to Render, review the Blueprint and provide the requested environment values. Set `SITE_URL` to the exact public HTTPS origin, configure `CONTACT_EMAIL`, and supply the worker's `RESEND_API_KEY`, `EMAIL_FROM` and `NOTIFICATION_EMAIL`. The sender domain must be verified with Resend. Render generates the rate-limit secret. Use a secret manager for other hosts.
 
 The web service runs migrations before deployment. The worker may start before the first migration completes and retries database failures. Check health, submit a real test inquiry, verify its database record and notification, and inspect worker logs. Configure backups and test restores. Apply backward-compatible schema changes when deploying rolling releases.
