@@ -5,6 +5,7 @@ import { findService, services } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { experiences } from "@/lib/service-experiences";
 import { ServiceIntroduction, ServicePreview } from "@/components/studio-visuals";
+import { ServiceArtwork } from "@/components/service-artwork";
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return services.map(s => ({ slug: s.slug })); }
 export async function generateMetadata({ params }: Props) {
@@ -26,6 +27,7 @@ export default async function ServiceDetail({ params }: Props) {
         <a className="button button-outline" href="#example">Explore example</a></div>
     </div>
     <div className="wrap page-body">
+      <ServiceArtwork study={service.slug} />
       <div id="example"><ServicePreview slug={service.slug} experience={experience} /></div>
       <div className="two-col service-scope">
         <section className="prose"><Eyebrow>The challenge</Eyebrow><h2>What we solve.</h2><p>{service.challenge}</p><p>{service.outcome}</p>

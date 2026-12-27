@@ -215,3 +215,13 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-brand-lockup, .hero-capability-art, .explorer-art, .art-connector::after { animation: none !important; }
 }
+.artwork-frame { margin: 0 0 32px; border: 1px solid #34475A; border-radius: 5px; overflow: hidden; background: #17212B; }
+.artwork-content svg { display: block; width: 100%; height: auto; }
+.artwork-frame figcaption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 18px; color: #DCE8F5; background: #202E3A; font-size: 14px; }
+.artwork-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.artwork-actions a { text-decoration: underline; text-underline-offset: 4px; }
+.artwork-toggle { color: #F5F2EA; background: transparent; border: 1px solid #829DBF; border-radius: 4px; padding: 6px 10px; font-size: 13px; }
+.artwork-paused svg * { animation-play-state: paused !important; }
+.artwork-frame :focus-visible { outline-color: #DCE8F5; }
+@media (prefers-reduced-motion: reduce) { .artwork-toggle { display: none; } }
+@media (max-width: 700px) { .artwork-frame figcaption { padding: 10px 12px; font-size: 12px; } }

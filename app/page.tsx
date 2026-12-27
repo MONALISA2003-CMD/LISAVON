@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button, Eyebrow, Invitation } from "@/components/ui";
 import { CapabilityIndex, StudioHero } from "@/components/studio-visuals";
 import { WorkStudy } from "@/components/work-study";
+import { ServiceArtwork } from "@/components/service-artwork";
 import { examples } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { insights } from "@/lib/insights";
@@ -21,7 +22,7 @@ export default function Home() {
     <section className="section section-rule"><div className="wrap">
       <div className="section-heading"><div><Eyebrow>What we do</Eyebrow><h2>Our services.</h2></div>
         <p className="section-intro">Choose an area to explore the services and see how they work.</p></div>
-      <CapabilityIndex />
+      <CapabilityIndex softwareArtwork={<ServiceArtwork study="software" />} />
     </div></section>
     <section className="section section-rule"><div className="wrap">
       <div className="section-heading"><div><Eyebrow>Solutions in practice</Eyebrow><h2>Explore the possibilities.</h2></div><Button href="/work" secondary>View Work</Button></div>

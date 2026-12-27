@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Experience } from "@/lib/service-experiences";
 import { experiences } from "@/lib/service-experiences";
 import { groups, services } from "@/lib/catalog";
@@ -100,7 +100,7 @@ export function ServicePreview({ slug, experience }: { slug: string; experience:
   </section>;
 }
 
-export function CapabilityIndex() {
+export function CapabilityIndex({ softwareArtwork }: { softwareArtwork?: ReactNode }) {
   const [active, setActive] = useState(0);
   useEffect(() => {
     const syncHash = () => {
@@ -128,6 +128,7 @@ export function CapabilityIndex() {
       <div><p className="eyebrow">Service area 0{active + 1}</p><h3>{view.title}</h3><p>{view.copy}</p></div>
       <div className="explorer-art" key={active}><CapabilityArt area={active} /></div>
     </div>
+    {active === 1 && softwareArtwork}
     <div className="explorer-services">
       {services.filter(s => s.group === view.title).map((service, i) => {
         const guide = serviceGuides[service.slug];

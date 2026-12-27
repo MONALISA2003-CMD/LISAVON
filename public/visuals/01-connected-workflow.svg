@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Connected workflow</title>
+  <desc id="desc">An illustrative customer inquiry moves through intake, preparation, team review and a delivered response.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#202E3A"/><stop offset=".52" stop-color="#17212B"/><stop offset="1" stop-color="#101A24"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".8" y2="1">
+      <stop stop-color="#FFFCF5"/><stop offset=".55" stop-color="#F5F2EA"/><stop offset="1" stop-color="#E5E0D5"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#B7B7B0"/><stop offset=".48" stop-color="#898E91"/><stop offset="1" stop-color="#555F68"/>
+    </linearGradient>
+    <linearGradient id="green" x2="1" y2="1">
+      <stop stop-color="#E0EBE1"/><stop offset="1" stop-color="#BFD2C2"/>
+    </linearGradient>
+    <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".45" fill="#17212B" opacity=".13"/>
+      <circle cx="4" cy="3" r=".4" fill="#FFFFFF" opacity=".4"/>
+    </pattern>
+    <pattern id="grid" width="64" height="40" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)">
+      <path d="M64 0H0V40" stroke="#829DBF" stroke-opacity=".12" fill="none"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-45%" width="170%" height="210%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <g id="shell">
+      <rect x="8" y="20" width="480" height="238" rx="14" fill="#070D13" opacity=".65" filter="url(#shadow)"/>
+      <rect x="0" y="9" width="480" height="238" rx="12" fill="url(#edge)" stroke="#89939B"/>
+      <rect x="0" y="0" width="480" height="238" rx="12" fill="url(#paper)" stroke="#FFFFFF" stroke-opacity=".7"/>
+      <rect x="1" y="1" width="478" height="236" rx="11" fill="url(#grain)" opacity=".32"/>
+      <path d="M18 40H462" stroke="#C8C5BC"/>
+      <circle cx="20" cy="21" r="3" fill="#829DBF"/>
+      <circle cx="31" cy="21" r="3" fill="#B7B7AF"/>
+      <circle cx="42" cy="21" r="3" fill="#B7B7AF"/>
+    </g>
+    <style>
+      .sans { font-family: "Segoe UI", Arial, sans-serif; }
+      .stage { font-family: "Segoe UI", Arial, sans-serif; font-size: 17px; font-weight: 600; fill: #DCE8F5; }
+      .small { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; fill: #52606B; }
+      .panel-title { font-family: "Segoe UI", Arial, sans-serif; font-size: 23px; font-weight: 650; fill: #17212B; }
+      .body { font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; fill: #34424C; }
+      .wire { fill: none; stroke: #829DBF; stroke-width: 2.5; stroke-linecap: round; }
+      .signal { fill: #DCE8F5; stroke: #829DBF; stroke-width: 2; }
+      .moving { offset-rotate: 0deg; animation: travel 12s ease-in-out infinite; }
+      .signal-one { offset-path: path("M 605 273 C 670 270 711 234 800 245"); }
+      .signal-two { offset-path: path("M 1318 410 C 1385 435 1385 548 1318 550"); }
+      .signal-three { offset-path: path("M 800 620 C 735 620 700 570 590 586"); }
+      .two { animation-delay: 3s; }
+      .three { animation-delay: 6s; }
+      .stage-light { animation: light 12s ease-in-out infinite; opacity: 0; }
+      .light-two { animation-delay: 3s; } .light-three { animation-delay: 6s; } .light-four { animation-delay: 9s; }
+      @keyframes travel { 0% { offset-distance: 0%; opacity: 0; } 5% { opacity: 1; } 23% { offset-distance: 100%; opacity: 1; } 25%,100% { offset-distance: 100%; opacity: 0; } }
+      @keyframes light { 0%, 24%, 100% { opacity: 0; } 5%, 16% { opacity: .65; } }
+      @media (prefers-reduced-motion: reduce) { .moving, .stage-light { animation: none; opacity: 0; } }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="url(#background)"/>
+  <rect y="180" width="1440" height="670" fill="url(#grid)" opacity=".55"/>
+  <g class="sans">
+    <text x="80" y="62" font-size="15" font-weight="700" letter-spacing="4" fill="#A9C2E2">LISAVON</text>
+    <text x="80" y="119" font-family="Georgia, serif" font-size="53" letter-spacing="-2" fill="#F5F2EA">Connected workflow</text>
+    <text x="82" y="153" font-size="19" fill="#B9C9DA">A customer inquiry moves from first contact to a reviewed response.</text>
+    <text x="1358" y="62" text-anchor="end" font-size="13" letter-spacing="2" fill="#A9C2E2">WORKFLOW STUDY 01</text>
+  </g>
+  <path d="M80 179H1360" stroke="#829DBF" stroke-opacity=".35"/>
+  <g>
+    <path d="M605 273 C670 270 711 234 800 245 M1318 410 C1385 435 1385 548 1318 550 M800 620 C735 620 700 570 590 586" stroke="#829DBF" stroke-width="8" opacity=".2" fill="none" filter="url(#glow)"/>
+    <path class="wire" d="M605 273 C670 270 711 234 800 245 M1318 410 C1385 435 1385 548 1318 550 M800 620 C735 620 700 570 590 586"/>
+    <g class="moving signal-one"><circle r="10" fill="#829DBF" opacity=".6" filter="url(#glow)"/><circle class="signal" r="5"/></g>
+    <g class="moving signal-two two"><circle r="10" fill="#829DBF" opacity=".6" filter="url(#glow)"/><circle class="signal" r="5"/></g>
+    <g class="moving signal-three three"><circle r="10" fill="#829DBF" opacity=".6" filter="url(#glow)"/><circle class="signal" r="5"/></g>
+  </g>
+  <text class="stage" x="100" y="237">01  /  Inquiry received</text>
+  <g transform="matrix(1 -.08 .22 .88 100 270)">
+    <use href="#shell"/>
+    <text class="small" x="60" y="26" font-weight="600">Customer inbox</text>
+    <rect class="stage-light" x="18" y="51" width="444" height="34" rx="5" fill="#829DBF"/>
+    <text class="panel-title" x="22" y="76">New website inquiry</text>
+    <rect x="22" y="94" width="436" height="94" rx="6" fill="#FBF9F3" stroke="#D2CEC3"/>
+    <text class="body" x="38" y="120" font-weight="600">Grace Namuli</text>
+    <text class="body" x="38" y="144">We need a booking website for our hotel.</text>
+    <text class="small" x="38" y="168">Source · Website contact form</text>
+    <rect x="22" y="201" width="132" height="23" rx="4" fill="#DFE7EF"/>
+    <text class="small" x="33" y="217" font-weight="600">New request</text>
+  </g>
+  <text class="stage" x="800" y="212">02  /  Request prepared</text>
+  <g transform="matrix(1 -.08 .22 .88 800 245)">
+    <use href="#shell"/>
+    <text class="small" x="60" y="26" font-weight="600">Processing workspace</text>
+    <rect class="stage-light light-two" x="18" y="51" width="444" height="43" rx="5" fill="#829DBF"/>
+    <text class="panel-title" x="22" y="80">Request summary</text>
+    <path d="M22 96H458" stroke="#C8C5BC"/>
+    <text class="small" x="22" y="120">Service</text><text class="body" x="170" y="120" font-weight="600">Website development</text>
+    <text class="small" x="22" y="149">Business</text><text class="body" x="170" y="149">Hospitality</text>
+    <text class="small" x="22" y="178">Next step</text><text class="body" x="170" y="178">Prepare a reply</text>
+    <rect x="22" y="195" width="190" height="27" rx="4" fill="#DFE7EF"/>
+    <text class="small" x="34" y="213" font-weight="600">Ready for team review</text>
+  </g>
+  <text class="stage" x="800" y="532">03  /  Team approval</text>
+  <g transform="matrix(1 -.08 .22 .88 800 565)">
+    <use href="#shell"/>
+    <text class="small" x="60" y="26" font-weight="600">Review workspace</text>
+    <rect class="stage-light light-three" x="18" y="51" width="444" height="43" rx="5" fill="#829DBF"/>
+    <text class="panel-title" x="22" y="80">Review the reply</text>
+    <text class="body" x="22" y="112">Thank you for sharing your project.</text>
+    <text class="body" x="22" y="135">We would be happy to discuss your booking needs.</text>
+    <path d="M22 151H458" stroke="#C8C5BC"/>
+    <text class="small" x="22" y="178">Reviewed by · Sarah K.</text>
+    <rect x="22" y="190" width="148" height="32" rx="5" fill="#17212B"/>
+    <text x="96" y="211" text-anchor="middle" class="sans" font-size="14" font-weight="600" fill="#F5F2EA">Approved</text>
+  </g>
+  <text class="stage" x="100" y="557">04  /  Response delivered</text>
+  <g transform="matrix(1 -.08 .22 .88 100 590)">
+    <use href="#shell"/>
+    <text class="small" x="60" y="26" font-weight="600">Task record</text>
+    <rect class="stage-light light-four" x="18" y="51" width="444" height="43" rx="5" fill="#69AC7D"/>
+    <text class="panel-title" x="22" y="80">Inquiry completed</text>
+    <rect x="22" y="95" width="436" height="58" rx="6" fill="url(#green)" stroke="#A9BFAE"/>
+    <circle cx="46" cy="124" r="11" fill="#39764D"/>
+    <path d="M41 124l4 4 7-9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="body" x="66" y="121" font-weight="600">Response sent</text>
+    <text class="small" x="66" y="141">Email delivered to customer</text>
+    <text class="small" x="22" y="183">Record</text><text class="body" x="170" y="183">Inquiry 1042</text>
+    <text class="small" x="22" y="210">Owner</text><text class="body" x="170" y="210">Customer team</text>
+  </g>
+  <path d="M80 851H1360" stroke="#829DBF" stroke-opacity=".3"/>
+  <text class="sans" x="80" y="878" font-size="13" fill="#A9C2E2" letter-spacing="1.5">ILLUSTRATIVE BUSINESS WORKFLOW</text>
+  <text class="sans" x="1360" y="878" font-size="13" fill="#A9C2E2" text-anchor="end">Human review included</text>
+</svg>
