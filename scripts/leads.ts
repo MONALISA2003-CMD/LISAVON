@@ -1,6 +1,7 @@
 import { Prisma, SubmissionStatus } from "@prisma/client";
 import { z } from "zod";
 import { db } from "../lib/db";
+import { releaseCheckEmail } from "../lib/release-check";
 
 const [command = "help", ...args] = process.argv.slice(2);
 const uuid = z.string().uuid();
@@ -14,7 +15,7 @@ function print(value: unknown) { console.log(JSON.stringify(value, null, 2)); }
 async function main() {
   switch (command) {
     case "list":
-      return print(await db.submission.findMany({ take: 100, orderBy: { createdAt: "desc" },
+      return print(await db.submission.findMany({ where: { isSynthetic: false }, take: 100, orderBy: { createdAt: "desc" },
         select: { id: true, kind: true, service: true, status: true, createdAt: true } }));
     case "show":
       operator();
@@ -52,6 +53,13 @@ async function main() {
     }
     case "metrics":
       return print(await db.metricEvent.groupBy({ by: ["name", "subject"], _count: { _all: true }, orderBy: { name: "asc" } }));
+    case "release-check": {
+      operator();
+      const email = releaseCheckEmail(id(args[0]));
+      const where = { isSynthetic: true, email };
+      if (args[1] === "--confirm") return print(await db.submission.deleteMany({ where }));
+      return print(await db.submission.findMany({ where, select: { id: true, createdAt: true, notification: { select: { status: true } } } }));
+    }
     case "health": {
       const [jobs, alerts, oldest] = await Promise.all([
         db.notificationJob.groupBy({ by: ["status"], _count: { _all: true } }),
@@ -64,14 +72,14 @@ async function main() {
     case "retention": {
       const days = z.coerce.number().int().min(1).max(3650).parse(process.env.LEAD_RETENTION_DAYS);
       const cutoff = new Date(Date.now() - days * 86_400_000);
-      const where: Prisma.SubmissionWhereInput = { createdAt: { lt: cutoff }, status: { in: ["WON", "LOST", "SPAM"] } };
+      const where: Prisma.SubmissionWhereInput = { isSynthetic: false, createdAt: { lt: cutoff }, status: { in: ["WON", "LOST", "SPAM"] } };
       const count = await db.submission.count({ where });
       if (args[0] !== "--confirm") return print({ cutoff, eligible: count, deleted: 0 });
       operator();
       return print({ cutoff, ...await db.submission.deleteMany({ where }) });
     }
     default:
-      return print({ commands: ["list", "show ID", "status ID NEW|CONTACTED|QUALIFIED|WON|LOST|SPAM", "alerts", "ack ALERT_ID", "retry JOB_ID", "health", "metrics", "retention [--confirm]"] });
+      return print({ commands: ["list", "show ID", "status ID NEW|CONTACTED|QUALIFIED|WON|LOST|SPAM", "alerts", "ack ALERT_ID", "retry JOB_ID", "health", "metrics", "release-check TOKEN [--confirm]", "retention [--confirm]"] });
   }
 }
 main().catch(error => {

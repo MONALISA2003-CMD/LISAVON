@@ -43,6 +43,7 @@ model Submission {
   budget      String?
   contactPreference String @default("email")
   noticeVersion String @default("v1")
+  isSynthetic Boolean @default(false)
   status      SubmissionStatus @default(NEW)
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @default(now()) @updatedAt
@@ -52,6 +53,7 @@ model Submission {
 
   @@index([createdAt])
   @@index([status, createdAt])
+  @@index([isSynthetic, createdAt])
 }
 
 model RequestReceipt {

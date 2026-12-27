@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Button, Eyebrow, HeroArt, Invitation } from "@/components/ui";
 import { examples, groups, services } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("/", "AI & Digital Engineering", "LISAVON builds websites, apps and AI tools and helps businesses reach customers through search and social media.");
 
 export default function Home() {
   return <>

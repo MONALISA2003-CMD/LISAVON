@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Measurement } from "@/components/measurement";
+import { organizationData } from "@/lib/seo";
 import "./globals.css";
 
 const siteUrl = process.env.SITE_URL;
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const organization = organizationData();
   return <html lang="en" data-scroll-behavior="smooth"><body>
+    {organization && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />}
     <a className="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main">{children}</main>

@@ -4,12 +4,13 @@ import Link from "next/link";
 import { LeadForm } from "@/components/lead-form";
 import { PageHeading } from "@/components/ui";
 import { tracks } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return tracks.map(t => ({ slug: t.slug })); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const track = tracks.find(t => t.slug === slug);
-  return { title: track?.title || "Learning track" };
+  return track ? pageMetadata("/academy/" + track.slug, track.title, track.summary) : { title: "Learning track" };
 }
 export default async function TrackPage({ params }: Props) {
   const { slug } = await params;

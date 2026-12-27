@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { SubmissionKind } from "@prisma/client";
 import { db } from "./db";
 import type { InquiryInput, AcademyInput } from "./validation";
+import { isReleaseCheck } from "./release-check";
 
 export const RECEIPT_LIFETIME_MS = 24 * 60 * 60 * 1000;
 export const NOTICE_VERSION = "v2";
@@ -28,6 +29,7 @@ export async function storeLead(key: string, hash: string, kind: SubmissionKind,
       service: data.service, description: inquiry?.description, company: inquiry?.company,
       phone: inquiry?.phone, country: inquiry?.country, budget: inquiry?.budget,
       contactPreference: inquiry?.contactPreference || "email", noticeVersion: NOTICE_VERSION,
+      isSynthetic: !!inquiry && isReleaseCheck(inquiry),
       notification: { create: {} }
     }, select: { id: true } });
     await tx.requestReceipt.update({ where: { key }, data: { payloadHash: hash, expiresAt, submissionId: lead.id } });

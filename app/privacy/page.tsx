@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeading } from "@/components/ui";
-export const metadata: Metadata = { title: "Privacy" };
+export const metadata: Metadata = pageMetadata("/privacy", "Privacy", "Read how LISAVON handles project inquiries, learning interest and optional website measurement.");
 export default function Privacy() {
   return <><PageHeading label="Information" title="Privacy information">How information submitted through this website is used.</PageHeading>
     <section className="wrap page-body prose">

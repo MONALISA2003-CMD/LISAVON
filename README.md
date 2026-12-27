@@ -29,6 +29,8 @@ Use Node 22 and PostgreSQL 16 or a compatible PostgreSQL version.
 
 ## Verification
 
+See [Phase 5 release](docs/PHASE-5-RELEASE.md) for production checks, monitoring, performance tests and recovery procedures.
+
 ```sh
 npm run typecheck
 npm run lint

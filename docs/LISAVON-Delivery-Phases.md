@@ -69,6 +69,8 @@ Implementation and operator instructions are in [Phase 4 operations](PHASE-4-OPE
 
 ## 7. Phase 5 — Quality and launch
 
+The release procedure, automated checks and outstanding owner decisions are recorded in [Phase 5 release](PHASE-5-RELEASE.md).
+
 **Owner** Engineering and founder
 
 - Run PRD release tests, including keyboard and screen-reader checks.

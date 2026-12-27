@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeading, Invitation } from "@/components/ui";
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = pageMetadata("/about", "About", "Meet LISAVON, an independent technology and digital growth company serving Uganda and clients worldwide.");
 export default function About() {
   return <><PageHeading label="About LISAVON" title="Intelligence in motion">An independent technology and digital growth company serving Uganda and clients worldwide.</PageHeading>
     <section className="wrap page-body prose"><h2>What we do</h2>

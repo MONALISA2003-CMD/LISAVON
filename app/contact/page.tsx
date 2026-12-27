@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LeadForm } from "@/components/lead-form";
 import { EmailContact } from "@/components/measurement";
 import { PageHeading } from "@/components/ui";
 import { findService } from "@/lib/catalog";
-export const metadata: Metadata = { title: "Start a Project" };
+export const metadata: Metadata = pageMetadata("/contact", "Start a Project", "Tell LISAVON about your software, AI or digital marketing project and discuss the next steps.");
 export default async function Contact({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const { service } = await searchParams;
   const selected = service && findService(service) ? service : "";

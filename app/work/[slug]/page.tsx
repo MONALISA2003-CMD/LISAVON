@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { Button, Eyebrow, PageHeading } from "@/components/ui";
 import { examples } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return examples.map(e => ({ slug: e.slug })); }
 export async function generateMetadata({ params }: Props) {
   const slug = (await params).slug;
-  return { title: examples.find(e => e.slug === slug)?.title ?? "Example" };
+  const item = examples.find(e => e.slug === slug);
+  return item ? pageMetadata("/work/" + item.slug, item.title, item.summary) : { title: "Example" };
 }
 export default async function WorkDetail({ params }: Props) {
   const slug = (await params).slug;

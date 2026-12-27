@@ -2,11 +2,12 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Button, Eyebrow, Invitation, PageHeading, ServiceCard } from "@/components/ui";
 import { findService, services } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return services.map(s => ({ slug: s.slug })); }
 export async function generateMetadata({ params }: Props) {
   const service = findService((await params).slug);
-  return service ? { title: service.title, description: service.summary } : {};
+  return service ? pageMetadata("/services/" + service.slug, service.title, service.summary) : {};
 }
 export default async function ServiceDetail({ params }: Props) {
   const service = findService((await params).slug);

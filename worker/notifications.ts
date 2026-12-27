@@ -43,7 +43,8 @@ async function processOne() {
       headers: { Authorization: "Bearer " + mailConfig.apiKey, "Content-Type": "application/json", "Idempotency-Key": "lisavon-notification/" + job.id },
       body: JSON.stringify({
         from: mailConfig.from, to: [mailConfig.to], reply_to: s.email,
-        subject: s.kind === "INQUIRY" ? "New LISAVON project inquiry" : "New LISAVON academy interest",
+        subject: s.isSynthetic ? "[RELEASE CHECK] LISAVON notification" :
+          s.kind === "INQUIRY" ? "New LISAVON project inquiry" : "New LISAVON academy interest",
         text: ["Submission: " + s.id, "Type: " + s.kind, "Name: " + s.name, "Email: " + s.email,
           "Service: " + s.service, "Company: " + (s.company || "—"), "Phone: " + (s.phone || "—"),
           "Country: " + (s.country || "Not provided"), "Budget: " + (s.budget || "Not provided"),

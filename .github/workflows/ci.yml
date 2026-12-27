@@ -38,6 +38,22 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - run: npm run quality:restore -- --confirm-local
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+        env:
+          PLAYWRIGHT_PRODUCTION: "1"
+      - name: Check production routes and mobile performance
+        env:
+          RELEASE_BASE_URL: http://localhost:3000
+        run: |
+          npm start > /tmp/lisavon-quality.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://localhost:3000/api/health > /dev/null; then break; fi
+            sleep 2
+          done
+          npm run release:check
+          npm run quality:performance

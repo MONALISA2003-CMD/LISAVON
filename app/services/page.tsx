@@ -1,6 +1,7 @@
 import { Eyebrow, Invitation, PageHeading, ServiceCard } from "@/components/ui";
 import { groups, services } from "@/lib/catalog";
-export const metadata = { title: "Services" };
+import { pageMetadata } from "@/lib/seo";
+export const metadata = pageMetadata("/services", "Services", "Explore LISAVON services in AI automation, software engineering and digital marketing.");
 export default function Services() {
   return <>
     <PageHeading label="Capabilities" title="Our services">Explore AI, software engineering and digital growth services built around your business needs.</PageHeading>
