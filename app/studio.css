@@ -142,3 +142,76 @@
   .scene-curves, .scene-word { animation: none !important; }
   .motion-control { display: none; }
 }
+.brand-scene { background: #f5f2ea; border: 1px solid #c9c5ba; margin-top: 16px; height: clamp(155px, 17vw, 245px); border-radius: 3px; }
+.brand-scene .scene-curves { stroke: #607998; opacity: .18; }
+.hero-brand-lockup { position: relative; display: grid; justify-items: center; align-content: center; gap: 6px; width: 75%; animation: brand-breathe 6s ease-in-out infinite alternate; }
+.hero-monogram { width: clamp(62px, 7vw, 106px); height: auto; object-fit: contain; }
+.hero-wordmark { width: min(240px, 85%); height: auto; object-fit: contain; }
+@keyframes brand-breathe { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+.hero-capability-art { margin-block: 12px; animation: study-enter .4s ease-out both; }
+.cap-art { min-height: 105px; display: flex; align-items: center; justify-content: center; position: relative; gap: 8px; color: #dce8f5; }
+.cap-art-0 .art-node { padding: 8px 10px; border: 1px solid #657c97; font-size: 12px; border-radius: 3px; }
+.cap-art-0 .art-primary { background: #dce7f4; color: #17212b; }
+.art-connector { width: 23px; height: 1px; background: #8fa9c7; position: relative; }
+.art-connector::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #dce8f5; top: -2px; animation: signal-travel 2.8s linear infinite; }
+@keyframes signal-travel { from { left: 0; } to { left: calc(100% - 5px); } }
+.cap-art-1, .cap-art-2 { min-height: 112px; padding-bottom: 20px; }
+.art-browser, .art-phone, .art-dashboard, .art-search, .art-social, .art-growth { border: 1px solid #8299b2; background: #304458; box-shadow: 4px 5px 0 #101a25; }
+.art-browser, .art-dashboard, .art-phone, .art-social { display: grid; gap: 4px; align-content: start; padding: 6px; }
+.art-browser { width: 105px; height: 62px; }
+.art-phone { width: 34px; height: 69px; border-radius: 6px; z-index: 1; }
+.art-dashboard { width: 70px; height: 52px; }
+.art-browser i, .art-phone i, .art-dashboard i, .art-social i { height: 5px; background: #adc3da; }
+.art-browser b, .art-phone b, .art-dashboard b, .art-social b { height: 3px; background: #718ba6; width: 75%; }
+.art-label { position: absolute; bottom: 0; font-size: 11px; letter-spacing: .06em; color: #b9cbe0; }
+.art-search { width: 75px; padding: 6px; font-size: 11px; }
+.art-search i { display: block; height: 3px; width: 80%; background: #a6bcd5; }
+.art-social { width: 48px; height: 60px; }
+.art-growth { width: 77px; height: 48px; color: #c6b28f; padding: 4px; }
+.art-growth svg { width: 100%; height: 100%; }
+@keyframes study-enter { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.explorer-anchor { display: block; scroll-margin-top: 12px; }
+.explorer-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); gap: 8px; }
+.explorer-tabs button { text-align: left; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); padding: 12px 8px; font-weight: 650; }
+.explorer-tabs button span { display: block; color: var(--sapphire); font-size: 12px; margin-bottom: 4px; }
+.explorer-tabs button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.explorer-intro { display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 24px; padding: 28px 0; }
+.explorer-intro h3 { font: 400 clamp(32px, 3.5vw, 52px)/1.1 var(--serif); letter-spacing: -.04em; }
+.explorer-intro p:not(.eyebrow), .explorer-service p { color: var(--muted); }
+.explorer-art { background: var(--ink); border-radius: 4px; padding: 12px; animation: study-enter .4s ease-out both; }
+.explorer-services { border-top: 1px solid var(--line); }
+.explorer-service { display: grid; grid-template-columns: 40px 1fr auto; gap: 18px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.explorer-service h4 { font: 650 22px/1.25 var(--sans); margin: 0 0 6px; }
+.explorer-service p { margin-bottom: 8px; }
+.explorer-link, .micro-details summary { font-size: 14px; font-weight: 650; color: #405b80; }
+.explorer-link { text-decoration: underline; text-underline-offset: 4px; }
+.micro-details summary { cursor: pointer; width: fit-content; }
+.micro-details ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; list-style: none; padding: 10px 0 0; margin: 0; }
+.micro-details li { border-top: 1px solid var(--line); padding-top: 8px; font-size: 14px; }
+.micro-details li strong, .micro-details li span { display: block; }
+.micro-details li span { color: var(--muted); }
+.micro-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.micro-tags span { border: 1px solid var(--line); padding: 3px 8px; border-radius: 3px; font-size: 12px; color: var(--muted); }
+.micro-context { margin-top: 18px; padding: 16px; background: var(--paper); border-left: 2px solid var(--sapphire); }
+.micro-context h5 { font-size: 15px; font-weight: 700; margin: 10px 0 4px; }
+.micro-context ol { padding-left: 20px; list-style: decimal; }
+.micro-context ol li { display: list-item; padding: 2px 0; border: 0; }
+.guide-overview h3 { margin: 20px 0 6px; }
+.guide-steps { list-style: decimal; padding-left: 22px; color: var(--muted); }
+.guide-steps li { margin-bottom: 8px; }
+.guide-micros { grid-column: 1 / -1; }
+.micro-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; }
+.micro-grid article { border-top: 1px solid var(--line); padding: 14px 0; }
+.micro-grid h3 { font-size: 18px; margin: 0 0 6px; }
+@media (max-width: 760px) {
+  .brand-scene { height: 180px; }
+  .hero-monogram { width: 76px; }
+  .explorer-intro, .micro-grid { grid-template-columns: 1fr; }
+  .explorer-service { grid-template-columns: 28px 1fr; gap: 10px; }
+  .explorer-link { grid-column: 2; }
+  .explorer-tabs button { font-size: 13px; }
+  .micro-details ul { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-brand-lockup, .hero-capability-art, .explorer-art, .art-connector::after { animation: none !important; }
+}

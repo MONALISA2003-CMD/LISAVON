@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("studio capabilities and service previews respond to input", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /Software Engineering/ }).click();
+  await page.locator(".studio-hero").getByRole("button", { name: /Software Engineering/ }).click();
   await expect(page.getByText("Build websites, apps and systems around the way your business works.").first()).toBeVisible();
   await page.getByRole("button", { name: "Pause motion" }).click();
   await expect(page.getByRole("button", { name: "Resume motion" })).toHaveAttribute("aria-pressed", "true");
@@ -14,6 +14,18 @@ test("studio capabilities and service previews respond to input", async ({ page 
   await expect(page.getByText("The relevant passage is selected from the current manual.")).toBeVisible();
   await page.getByRole("link", { name: "Discuss this project" }).click();
   await expect(page.getByLabel("Service", { exact: true })).toHaveValue("rag-assistants");
+});
+
+test("homepage brand and service explorer expose practical capabilities", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".hero-wordmark")).toHaveAttribute("alt", "LISAVON");
+  const explorer = page.locator(".capability-explorer");
+  await explorer.getByRole("button", { name: /Digital Growth/ }).click();
+  await explorer.getByText(/Explore capabilities/).first().click();
+  await expect(explorer.getByText("Technical SEO").first()).toBeVisible();
+  await expect(explorer.getByText("Why work with LISAVON").first()).toBeVisible();
+  await explorer.getByRole("button", { name: /Software Engineering/ }).click();
+  await expect(explorer.getByText("Business websites").first()).toBeVisible();
 });
 
 test("service preview works with reduced motion on mobile", async ({ page }) => {
