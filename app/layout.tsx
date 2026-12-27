@@ -1,0 +1,31 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Header } from "@/components/header";
+import "./globals.css";
+
+const siteUrl = process.env.SITE_URL;
+export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  title: { default: "LISAVON | AI & Digital Engineering", template: "%s | LISAVON" },
+  description: "LISAVON builds AI automation, web and mobile software, digital marketing strategies and practical technology training for Uganda and worldwide.",
+  applicationName: "LISAVON",
+  icons: { icon: "/brand/monogram-ink.png" }
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en" data-scroll-behavior="smooth"><body>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">{children}</main>
+    <footer className="site-footer"><div className="wrap">
+      <div className="footer-inner">
+        <div><Link className="footer-brand" href="/">LISAVON</Link><p>Build. Automate. Grow. Learn.</p></div>
+        <nav aria-label="Footer navigation">
+          <Link href="/services">Services</Link><Link href="/work">Work</Link><Link href="/academy">Academy</Link>
+          <Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link>
+        </nav>
+      </div>
+      <div className="footer-note">© {new Date().getUTCFullYear()} LISAVON · Uganda</div>
+    </div></footer>
+  </body></html>;
+}
