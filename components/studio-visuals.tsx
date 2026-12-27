@@ -29,7 +29,17 @@ export function StudioHero() {
         <Image src="/brand/wordmark-ink.png" width={995} height={158} alt="LISAVON" className="hero-wordmark" priority />
       </div>
     </div>
-    <div className="hero-capability-art" key={view.anchor}><CapabilityArt area={active} /></div>
+    <div className="hero-product-preview" key={view.anchor}>
+      <div className="hero-product-header"><span>Studio workspace</span><span>0{active + 1}</span></div>
+      <strong>{["Customer inquiry", "Product workspace", "Campaign overview"][active]}</strong>
+      <div className="hero-product-rows">
+        {[
+          [["Received", "Hotel booking website"], ["Review", "Team approval"], ["Complete", "Reply sent"]],
+          [["Web", "Booking website"], ["Mobile", "Ride booking app"], ["System", "Orders and stock"]],
+          [["Search", "Service page"], ["Social", "Menu campaign"], ["Inquiry", "Contact received"]]
+        ][active].map(([label, detail], i) => <div key={label}><i className={"preview-dot dot-" + i} /><span><small>{label}</small>{detail}</span></div>)}
+      </div>
+    </div>
     <div className="scene-bottom">
       <div className="scene-tabs" aria-label="Explore studio capabilities">
         {studioViews.map((item, i) => <button type="button" key={item.title} aria-pressed={active === i} onClick={() => setActive(i)}>0{i + 1} <span>{item.title}</span></button>)}

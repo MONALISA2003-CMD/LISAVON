@@ -105,3 +105,18 @@
 @media (prefers-reduced-motion: reduce) {
   .web-stage, .social-stage, .ride-stage { animation: none; }
 }
+.hero-product-preview { position: relative; z-index: 1; background: linear-gradient(135deg,#FFF9ED,#E3EBE4); color: #17212B; border: 1px solid #B9C8C8; border-radius: 10px; padding: 15px 18px; box-shadow: 0 14px 25px #080E1680, 0 3px 0 #84979B; animation: study-enter .45s ease-out both; }
+.hero-product-header { display: flex; justify-content: space-between; color: #526D91; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid #C9D3CE; padding-bottom: 7px; margin-bottom: 8px; }
+.hero-product-preview > strong { font: 400 clamp(19px,2.1vw,30px)/1.2 Georgia,serif; }
+.hero-product-rows { display: grid; gap: 5px; margin-top: 8px; }
+.hero-product-rows > div { display: flex; align-items: center; gap: 9px; padding: 5px 8px; background: #FFFFFF65; border-radius: 5px; font-size: 12px; line-height: 1.3; }
+.hero-product-rows small { display: block; color: #526675; font-size: 10px; }
+.preview-dot { width: 9px; height: 9px; border-radius: 50%; background: #829DBF; flex-shrink: 0; }
+.preview-dot.dot-1 { background: #C09C6F; }
+.preview-dot.dot-2 { background: #698C7D; }
+.studio-hero .scene-art { height: clamp(125px, 13vw, 190px); }
+.studio-hero .scene-description { margin-top: 12px; }
+.motion-paused .hero-product-preview { animation-play-state: paused; }
+.preview-stage { background: radial-gradient(ellipse at 25% 15%,#536D76,#263B4A 65%,#17212B); }
+.preview-surface { background: linear-gradient(145deg,#FFFAF1,#E4EAE2); }
+@media (prefers-reduced-motion: reduce) { .hero-product-preview { animation: none; } }

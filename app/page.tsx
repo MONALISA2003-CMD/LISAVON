@@ -13,8 +13,8 @@ export default function Home() {
   return <>
     <section className="wrap hero studio-opening">
       <div><Eyebrow>AI &amp; Digital Engineering</Eyebrow>
-        <h1>Technology built for your business.</h1>
-        <p className="lead">We build websites, apps and AI tools for teams in Uganda and beyond. We also help businesses reach customers through search and social media.</p>
+        <h1>Intelligent systems. Thoughtful software.</h1>
+        <p className="lead">LISAVON builds AI workflows, websites and applications that fit the way your team works. We also help your business reach the people who need you.</p>
         <div className="actions"><Button href="/contact">Start a Project</Button><Button href="/services" secondary>Explore Services</Button></div>
       </div>
       <StudioHero />
