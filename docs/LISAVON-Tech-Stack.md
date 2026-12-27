@@ -1,5 +1,9 @@
 # LISAVON Website Tech Stack
 
+## Phase 4 implementation
+
+The application uses Next.js route handlers, TypeScript, Zod, Prisma and Neon PostgreSQL. A Node worker processes the database outbox and sends through Resend. The same application can run on Render, with optional Vercel API proxying. No analytics vendor or icon library is required. Operational requirements and deployment choices are documented in [Phase 4 operations](PHASE-4-OPERATIONS.md).
+
 **Version** 2.0  
 **Basis** LISAVON Website PRD v2.0  
 **Status** Proposed implementation choices with deployment baseline

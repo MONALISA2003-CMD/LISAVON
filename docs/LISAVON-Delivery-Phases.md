@@ -55,6 +55,8 @@ Launch a credible, accessible company website that explains LISAVON's services a
 
 ## 6. Phase 4 — Lead capture and operations
 
+Implementation and operator instructions are in [Phase 4 operations](PHASE-4-OPERATIONS.md). The release gate still requires configured email delivery, an operator review and a verified restore. Automated test results alone do not establish those operational checks.
+
 **Owner** Engineering
 
 - Implement server-side validation, idempotency and durable storage.

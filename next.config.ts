@@ -11,7 +11,7 @@ const config: NextConfig = {
       throw new Error("BACKEND_URL must be an HTTPS origin.");
     return {
       beforeFiles: [
-        ...["/api/inquiries", "/api/academy-interest"].map(path => ({ source: path, destination: url.origin + path })),
+        ...["/api/inquiries", "/api/academy-interest", "/api/measure"].map(path => ({ source: path, destination: url.origin + path })),
         { source: "/api/backend-ready", destination: url.origin + "/api/ready" }
       ]
     };

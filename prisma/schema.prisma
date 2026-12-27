@@ -39,12 +39,63 @@ model Submission {
   description String?
   company     String?
   phone       String?
+  country     String?
+  budget      String?
+  contactPreference String @default("email")
+  noticeVersion String @default("v1")
   status      SubmissionStatus @default(NEW)
   createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @default(now()) @updatedAt
   notification NotificationJob?
+  receipt RequestReceipt?
+  changes StatusChange[]
 
   @@index([createdAt])
   @@index([status, createdAt])
+}
+
+model RequestReceipt {
+  key          String      @id @db.Uuid
+  payloadHash  String
+  expiresAt    DateTime
+  submissionId String?     @unique @db.Uuid
+  submission   Submission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
+
+  @@index([expiresAt])
+}
+
+model StatusChange {
+  id           String           @id @default(uuid()) @db.Uuid
+  submissionId String           @db.Uuid
+  submission   Submission       @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  previous     SubmissionStatus
+  next         SubmissionStatus
+  operator     String
+  createdAt    DateTime         @default(now())
+
+  @@index([submissionId, createdAt])
+}
+
+model OpsAlert {
+  id             String   @id @default(uuid()) @db.Uuid
+  jobId          String   @unique @db.Uuid
+  category       String
+  createdAt      DateTime @default(now())
+  acknowledgedAt DateTime?
+  deliveredAt    DateTime?
+  nextDeliveryAt DateTime @default(now())
+  deliveryAttempts Int @default(0)
+
+  @@index([acknowledgedAt, createdAt])
+}
+
+model MetricEvent {
+  id        String   @id @db.Uuid
+  name      String
+  subject   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt, name])
 }
 
 model NotificationJob {

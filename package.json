@@ -14,8 +14,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && node scripts/migrate-if-enabled.mjs && node scripts/check-hosting.mjs && node scripts/check-public-routing.mjs && next build",
-    "start": "next start",
+    "start": "node scripts/start.mjs",
     "worker": "tsx --env-file-if-exists=.env worker/notifications.ts",
+    "leads": "tsx --env-file-if-exists=.env scripts/leads.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

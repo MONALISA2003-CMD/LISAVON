@@ -1,5 +1,11 @@
 # LISAVON Website Architecture
 
+## Phase 4 implementation
+
+Next.js route handlers validate requests and write submissions, notification jobs and expiring request receipts to Neon PostgreSQL. PostgreSQL row locks protect receipt reuse and worker claims. A separate worker process sends email through Resend, retries failures and records durable operator alerts. The restricted command line tool reviews leads and records status changes. An optional first party measurement route accepts only allowlisted events after visitor consent.
+
+Render can run the worker alongside the web process when configured. Continuous delivery requires an always available worker. Vercel can proxy the public API to Render. See [Phase 4 operations](PHASE-4-OPERATIONS.md) for configuration, recovery and retention.
+
 **Version** 1.1  
 **Basis** LISAVON Website PRD v2.0  
 **Status** Proposed architecture

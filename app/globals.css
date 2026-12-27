@@ -61,6 +61,12 @@ h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.025em; margin-bottom:
 .capability-list { display: grid; gap: 7px; margin: 0 0 20px; padding: 0; list-style: none; }
 .capability-list a { color: var(--muted); }
 .capability-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.service-index { border-top: 1px solid var(--line); }
+.service-index .service-card { display: grid; grid-template-columns: 48px minmax(180px, .8fr) minmax(0, 1.2fr); gap: 20px; align-items: start; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 24px 0; }
+.index-number { color: var(--sapphire); font-size: 13px; font-weight: 700; padding-top: 3px; }
+.service-index h3 { font: 400 clamp(24px, 2.5vw, 36px)/1.15 var(--serif); letter-spacing: -.035em; margin: 0; }
+.service-index .capability-list { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; }
+.service-index .capability-list a { text-decoration: underline; text-underline-offset: 4px; }
 .service-card .text-link { margin-top: auto; padding-top: 12px; }
 .two-col { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
 .process { display: grid; grid-template-columns: repeat(5,1fr); border-top: 1px solid var(--line); }
@@ -98,6 +104,11 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .footer-inner p, .footer-note { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 .footer-note { margin-top: 26px; font-size: 12px; }
+.footer-control { background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; padding: 0; border: 0; }
+.privacy-dialog { max-width: min(480px, calc(100% - 36px)); margin: auto; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+.privacy-dialog::backdrop { background: rgb(15 25 39 / 55%); }
+.privacy-dialog p { margin-block: 12px; }
+.privacy-dialog .actions { align-items: center; }
 @media (max-width: 900px) {
   .wrap { width: calc(100% - 48px); }
   .main-nav { gap: 16px; }
@@ -127,6 +138,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .section-heading, .invitation, .footer-inner { align-items: start; flex-direction: column; }
 }
 @media (max-width: 480px) {
+  .service-index .service-card { grid-template-columns: 30px 1fr; gap: 10px; }
+  .service-index .capability-list { grid-column: 2; display: grid; }
   .actions { flex-direction: column; }
   .actions .button { width: 100%; }
 }

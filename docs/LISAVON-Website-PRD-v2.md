@@ -237,6 +237,8 @@ Optimize images, use appropriately sized fonts and avoid unnecessary client Java
 
 ## 14. Measurement specification
 
+Phase 4 implements optional first party events with consent stored in the visitor's browser. The database remains authoritative for accepted leads. Operator procedures and remaining release checks are in [Phase 4 operations](PHASE-4-OPERATIONS.md).
+
 | Event | Trigger | Allowed properties |
 | --- | --- | --- |
 | service_view | Service detail viewed | Service slug |

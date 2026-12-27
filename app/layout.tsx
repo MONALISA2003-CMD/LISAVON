@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
+import { Measurement } from "@/components/measurement";
 import "./globals.css";
 
 const siteUrl = process.env.SITE_URL;
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <nav aria-label="Footer navigation">
           <Link href="/services">Services</Link><Link href="/work">Work</Link><Link href="/academy">Academy</Link>
           <Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link>
+          <Measurement />
         </nav>
       </div>
       <div className="footer-note">© {new Date().getUTCFullYear()} LISAVON · Uganda</div>

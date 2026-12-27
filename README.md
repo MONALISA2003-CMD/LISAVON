@@ -56,6 +56,8 @@ The web service runs migrations before deployment. The worker may start before t
 
 ## Operations and security
 
+Phase 4 configuration, restricted lead review, notification recovery, retention and backup checks are documented in [Phase 4 operations](docs/PHASE-4-OPERATIONS.md). The worker requires a verified email sender and provider credentials before notifications can be delivered.
+
 - `/api/health` is a process liveness check. It does not assert database or email availability.
 - Rate limiting uses a shared bucket by default. Set `TRUST_PROXY_HOPS` only after verifying your host's trusted proxy chain and that clients cannot spoof the selected address. Otherwise keep it at zero and apply edge rate limiting for higher traffic.
 - Failed notifications remain in `NotificationJob` with status `FAILED`. Monitor worker logs and database backlog. After fixing configuration, an authorized operator can reset failed jobs to `PENDING` with attempts zero and a current `nextAttemptAt`. Review potential duplicates before replaying.

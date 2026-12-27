@@ -16,8 +16,8 @@ export const services: Service[] = [
     group: "AI & Automation",
     title: "AI & Workflow Automation",
     summary: "Reduce repetitive work with practical AI integrations and connected workflows.",
-    challenge: "Manual data entry, reporting and follow-ups consume time that teams could spend serving customers.",
-    deliverables: ["Workflow discovery and automation plan", "Integrated AI or rules-based workflows", "Human review points, testing and handover"],
+    challenge: "Manual data entry, reporting and following up on routine tasks take time away from serving customers.",
+    deliverables: ["Workflow discovery and automation plan", "Integrated AI or workflows built around business rules", "Human review points, testing and handover"],
     outcome: "A documented workflow with clear ownership and measurable steps to improve over time."
   },
   {
@@ -53,7 +53,7 @@ export const services: Service[] = [
     title: "Business Systems & APIs",
     summary: "Connect operations with custom systems, dashboards and integrations.",
     challenge: "Disconnected spreadsheets and tools make it hard to track work and trust shared data.",
-    deliverables: ["Requirements and system architecture", "Custom CRM, inventory or operational workflows", "APIs, role-based access and handover documentation"],
+    deliverables: ["Requirements and system architecture", "Custom CRM, inventory or operational workflows", "APIs, access by role and handover documentation"],
     outcome: "A system designed around your actual processes and integration requirements."
   },
   {
@@ -62,7 +62,7 @@ export const services: Service[] = [
     title: "Search Engine Optimization",
     summary: "Improve search foundations with technical audits and useful content.",
     challenge: "Potential customers struggle to discover your services in search results.",
-    deliverables: ["Technical and on-page SEO audit", "Prioritized content and internal linking plan", "Search performance reporting and recommendations"],
+    deliverables: ["Technical SEO and page content audit", "Prioritized content and internal linking plan", "Search performance reporting and recommendations"],
     outcome: "A measurable search improvement plan with transparent priorities and reporting."
   },
   {
@@ -111,7 +111,7 @@ export const examples = [
   {
     slug: "inventory-workspace", title: "Inventory Workspace", service: "business-systems",
     category: "Software Engineering", summary: "A proposed workspace for recording stock movements and reviewing sales.",
-    approach: ["Map stock and sales workflows", "Design a role-aware dashboard", "Test inventory updates and reporting"]
+    approach: ["Map stock and sales workflows", "Design a dashboard for each team role", "Test inventory updates and reporting"]
   },
   {
     slug: "growth-audit", title: "Digital Growth Audit", service: "seo",

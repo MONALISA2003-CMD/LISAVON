@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LeadForm } from "@/components/lead-form";
+import { EmailContact } from "@/components/measurement";
 import { PageHeading } from "@/components/ui";
 import { findService } from "@/lib/catalog";
 export const metadata: Metadata = { title: "Start a Project" };
@@ -10,7 +11,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
     <div className="wrap page-body form-layout"><LeadForm mode="inquiry" selected={selected} />
       <aside className="detail-panel prose"><h2>What happens next</h2><p>We review your request and use your email to discuss scope, priorities and next steps.</p>
         <ul><li>Describe the problem and your desired outcome.</li><li>Include any important timelines or constraints.</li><li>Leave out passwords and sensitive documents.</li></ul>
-        {process.env.CONTACT_EMAIL && <p>Email <a className="text-link" href={"mailto:" + process.env.CONTACT_EMAIL}>{process.env.CONTACT_EMAIL}</a></p>}
+        {process.env.CONTACT_EMAIL && <p>Email <EmailContact email={process.env.CONTACT_EMAIL} /></p>}
       </aside>
     </div></>;
 }

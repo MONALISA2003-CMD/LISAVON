@@ -29,4 +29,29 @@ test("inquiry handles server errors", async ({ page }) => {
   await page.getByLabel("Tell us about your project").fill("We need a website for our company.");
   await page.getByRole("button", { name: /Send inquiry/ }).click();
   await expect(page.getByRole("alert").filter({ hasText: "Please try again." })).toBeVisible();
+  await expect(page.getByLabel("Tell us about your project")).toHaveValue("We need a website for our company.");
+});
+test("privacy choices control optional measurement", async ({ page }) => {
+  const events: string[] = [];
+  await page.route("**/api/measure", async route => {
+    events.push(route.request().postDataJSON().name);
+    await route.fulfill({ status: 204 });
+  });
+  await page.goto("/");
+  expect(events).toEqual([]);
+  await page.getByRole("button", { name: "Privacy choices" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("button", { name: "Allow measurement" }).click();
+  await expect.poll(() => events.length).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Privacy choices" }).click();
+  await page.getByRole("button", { name: "Keep it off" }).click();
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+});
+test("academy confirms interest without enrolling the visitor", async ({ page }) => {
+  await page.route("**/api/academy-interest", route => route.fulfill({ status: 201, json: { accepted: true } }));
+  await page.goto("/academy/ai");
+  await page.getByLabel("Your name").fill("Amina K");
+  await page.getByLabel("Email address").fill("amina@example.com");
+  await page.getByRole("button", { name: /Register interest/ }).click();
+  await expect(page.getByRole("status")).toContainText("Your learning interest has been saved");
 });
