@@ -23,11 +23,20 @@ export const services: Service[] = [
   {
     slug: "rag-assistants",
     group: "AI & Automation",
-    title: "RAG & AI Assistants",
+    title: "RAG & Knowledge Systems",
     summary: "Build assistants that answer questions using approved business knowledge.",
     challenge: "Important answers are spread across documents, leaving teams searching for the latest information.",
     deliverables: ["Document ingestion and retrieval pipeline", "Answers with source references and access controls", "Evaluation set, limitations and maintenance guidance"],
     outcome: "A tested knowledge assistant grounded in the documents your organization approves."
+  },
+  {
+    slug: "ai-assistants",
+    group: "AI & Automation",
+    title: "AI Assistants",
+    summary: "Give customers and staff a helpful conversational entry point to approved information and tools.",
+    challenge: "Teams answer the same questions repeatedly, while complex requests still need a person.",
+    deliverables: ["Conversation design and approved knowledge", "Connections to selected tools with human handoff", "Quality testing and support guidance"],
+    outcome: "An assistant with defined boundaries and a clear route to a person when needed."
   },
   {
     slug: "web-development",
@@ -55,6 +64,15 @@ export const services: Service[] = [
     challenge: "Disconnected spreadsheets and tools make it hard to track work and trust shared data.",
     deliverables: ["Requirements and system architecture", "Custom CRM, inventory or operational workflows", "APIs, access by role and handover documentation"],
     outcome: "A system designed around your actual processes and integration requirements."
+  },
+  {
+    slug: "api-development",
+    group: "Software Engineering",
+    title: "API Development & Integration",
+    summary: "Connect the systems your business depends on with documented, secure integrations.",
+    challenge: "When tools cannot exchange data reliably, teams repeat work and records drift apart.",
+    deliverables: ["API contracts and integration design", "Authentication, validation and error handling", "Documentation, tests and monitoring guidance"],
+    outcome: "Connected systems with clear ownership of data and a plan for handling failures."
   },
   {
     slug: "seo",

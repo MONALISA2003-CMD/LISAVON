@@ -4,6 +4,7 @@ import { Header } from "@/components/header";
 import { Measurement } from "@/components/measurement";
 import { organizationData } from "@/lib/seo";
 import "./globals.css";
+import "./studio.css";
 
 const siteUrl = process.env.SITE_URL;
 export const metadata: Metadata = {

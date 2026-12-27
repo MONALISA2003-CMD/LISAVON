@@ -6,7 +6,7 @@ if (process.env.RENDER === "true" && process.env.SITE_URL) {
     try {
       const response = await fetch(new URL(path, origin), { ...options, signal: AbortSignal.timeout(20000), cache: "no-store" });
       const body = await response.text();
-      const valid = label === "homepage" ? body.includes("Build the tools your business needs") : label === "backend readiness" ? (() => { try { const data = JSON.parse(body); return data.status === "ready" && data.database === "connected"; } catch { return false; } })() : true;
+      const valid = label === "homepage" ? body.includes("Technology built for your business") : label === "backend readiness" ? (() => { try { const data = JSON.parse(body); return data.status === "ready" && data.database === "connected"; } catch { return false; } })() : true;
       console.log("Public routing probe " + label + ": HTTP " + response.status + "; expected content: " + valid);
     } catch (error) {
       console.log("Public routing probe " + label + ": failed (" + (error?.cause?.code || error?.name || "network error") + ")");
