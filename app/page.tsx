@@ -22,7 +22,11 @@ export default function Home() {
     <section className="section section-rule"><div className="wrap">
       <div className="section-heading"><div><Eyebrow>What we do</Eyebrow><h2>Our services.</h2></div>
         <p className="section-intro">Choose an area to explore the services and see how they work.</p></div>
-      <CapabilityIndex softwareArtwork={<ServiceArtwork study="software" />} />
+      <CapabilityIndex artworks={[
+        <ServiceArtwork key="ai" study="ai-automation" />,
+        <ServiceArtwork key="software" study="software" />,
+        <ServiceArtwork key="digital" study="digital" />
+      ]} />
     </div></section>
     <section className="section section-rule"><div className="wrap">
       <div className="section-heading"><div><Eyebrow>Solutions in practice</Eyebrow><h2>Explore the possibilities.</h2></div><Button href="/work" secondary>View Work</Button></div>

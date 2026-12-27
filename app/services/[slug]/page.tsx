@@ -28,6 +28,7 @@ export default async function ServiceDetail({ params }: Props) {
     </div>
     <div className="wrap page-body">
       <ServiceArtwork study={service.slug} />
+      {service.slug === "paid-search" && <ServiceArtwork study="campaign-measurement" />}
       <div id="example"><ServicePreview slug={service.slug} experience={experience} /></div>
       <div className="two-col service-scope">
         <section className="prose"><Eyebrow>The challenge</Eyebrow><h2>What we solve.</h2><p>{service.challenge}</p><p>{service.outcome}</p>

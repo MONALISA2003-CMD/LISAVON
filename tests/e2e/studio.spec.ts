@@ -4,8 +4,8 @@ test("studio capabilities and service previews respond to input", async ({ page 
   await page.goto("/");
   await page.locator(".studio-hero").getByRole("button", { name: /Software Engineering/ }).click();
   await expect(page.getByText("Build websites, apps and systems around the way your business works.").first()).toBeVisible();
-  await page.getByRole("button", { name: "Pause motion" }).click();
-  await expect(page.getByRole("button", { name: "Resume motion" })).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".studio-hero").getByRole("button", { name: "Pause motion" }).click();
+  await expect(page.locator(".studio-hero").getByRole("button", { name: "Resume motion" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Browse service areas" }).click();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "RAG & Knowledge Systems" }).click();
   await expect(page.getByRole("heading", { name: "Find answers in the knowledge you already have." })).toBeVisible();

@@ -100,7 +100,7 @@ export function ServicePreview({ slug, experience }: { slug: string; experience:
   </section>;
 }
 
-export function CapabilityIndex({ softwareArtwork }: { softwareArtwork?: ReactNode }) {
+export function CapabilityIndex({ artworks }: { artworks: ReactNode[] }) {
   const [active, setActive] = useState(0);
   useEffect(() => {
     const syncHash = () => {
@@ -126,9 +126,8 @@ export function CapabilityIndex({ softwareArtwork }: { softwareArtwork?: ReactNo
     </div>
     <div className="explorer-intro">
       <div><p className="eyebrow">Service area 0{active + 1}</p><h3>{view.title}</h3><p>{view.copy}</p></div>
-      <div className="explorer-art" key={active}><CapabilityArt area={active} /></div>
     </div>
-    {active === 1 && softwareArtwork}
+    {artworks[active]}
     <div className="explorer-services">
       {services.filter(s => s.group === view.title).map((service, i) => {
         const guide = serviceGuides[service.slug];

@@ -2,6 +2,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { ArtworkFrame } from "./artwork-frame";
+import { InteractiveStudy } from "./interactive-study";
 
 const studies: Record<string, [string, string]> = {
   "ai-automation": ["01-connected-workflow", "Connected workflow"],
@@ -11,7 +12,12 @@ const studies: Record<string, [string, string]> = {
   "web-development": ["05-website-collection", "The website collection"],
   "mobile-apps": ["06-cab-booking", "The cab booking experience"],
   "business-systems": ["07-operations-workspace", "The operations workspace"],
-  "api-development": ["08-connected-applications", "Connected applications"]
+  "api-development": ["08-connected-applications", "Connected applications"],
+  "digital": ["09-customer-journey", "The customer journey"],
+  "seo": ["10-search-discovery", "Search discovery workspace"],
+  "social-media": ["11-social-campaign", "The social campaign studio"],
+  "paid-search": ["12-campaign-performance", "The campaign performance desk"],
+  "campaign-measurement": ["13-campaign-measurement", "Campaign measurement"]
 };
 
 // All files are authored and checked into the repository. Scope their SVG styles
@@ -39,6 +45,9 @@ function prepareArtwork(file: string) {
 export function ServiceArtwork({ study }: { study: string }) {
   const entry = studies[study];
   if (!entry) return null;
+  if (study === "software" || study === "web-development" || study === "mobile-apps" || study === "social-media") {
+    return <ArtworkFrame caption={entry[1]} source={"/visuals/" + entry[0] + ".svg"}><InteractiveStudy study={study} /></ArtworkFrame>;
+  }
   return <ArtworkFrame caption={entry[1]} source={"/visuals/" + entry[0] + ".svg"}>
     <div dangerouslySetInnerHTML={{ __html: prepareArtwork(entry[0]) }} />
   </ArtworkFrame>;
