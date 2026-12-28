@@ -4,6 +4,7 @@ import { CapabilityIndex, StudioHero } from "@/components/studio-visuals";
 import { WorkStudy } from "@/components/work-study";
 import { ServiceArtwork } from "@/components/service-artwork";
 import { ServiceFinder } from "@/components/service-finder";
+import { ShowroomTour } from "@/components/showroom-tour";
 import { examples } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { insights } from "@/lib/insights";
@@ -14,9 +15,10 @@ export default function Home() {
   return <>
     <section className="wrap hero studio-opening">
       <div><Eyebrow>AI &amp; Digital Engineering</Eyebrow>
-        <h1>Intelligent systems. Thoughtful software.</h1>
-        <p className="lead">LISAVON builds AI workflows, websites and applications that fit the way your team works. We also help your business reach the people who need you.</p>
+        <h1>Intelligence engineered. Growth realized.</h1>
+        <p className="lead">LISAVON builds intelligent software, connected workflows and digital campaigns that help businesses work better and reach their customers.</p>
         <div className="actions"><Button href="/contact">Start a Project</Button><Button href="/services" secondary>Explore Services</Button></div>
+        <ShowroomTour />
       </div>
       <StudioHero />
     </section>

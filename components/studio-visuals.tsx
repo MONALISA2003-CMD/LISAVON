@@ -8,6 +8,7 @@ import { experiences } from "@/lib/service-experiences";
 import { groups, services } from "@/lib/catalog";
 import { serviceGuides } from "@/lib/service-guide";
 import { ProcessLab } from "./process-lab";
+import { ShowroomScene } from "./showroom-scene";
 
 const studioViews = [
   { word: "AI", title: "AI & Automation", copy: "Give your team time back with connected workflows and useful assistants.", anchor: "ai" },
@@ -18,6 +19,12 @@ const studioViews = [
 export function StudioHero() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [interacted, setInteracted] = useState(false);
+  useEffect(() => {
+    if (paused || interacted || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setActive(value => (value + 1) % studioViews.length), 9000);
+    return () => window.clearInterval(timer);
+  }, [paused, interacted]);
   const view = studioViews[active];
   return <div className={"studio-hero scene-" + active + (paused ? " motion-paused" : "")}>
     <div className="scene-top"><span>Studio studies</span><span>0{active + 1} / 03</span></div>
@@ -30,6 +37,7 @@ export function StudioHero() {
         <Image src="/brand/wordmark-ink.png" width={995} height={158} alt="LISAVON" className="hero-wordmark" priority />
       </div>
     </div>
+    <ShowroomScene area={active} />
     <div className="hero-product-preview" key={view.anchor}>
       <div className="hero-product-header"><span>Studio workspace</span><span>0{active + 1}</span></div>
       <strong>{["Customer inquiry", "Product workspace", "Campaign overview"][active]}</strong>
@@ -43,7 +51,7 @@ export function StudioHero() {
     </div>
     <div className="scene-bottom">
       <div className="scene-tabs" aria-label="Explore studio capabilities">
-        {studioViews.map((item, i) => <button type="button" key={item.title} aria-pressed={active === i} onClick={() => setActive(i)}>0{i + 1} <span>{item.title}</span></button>)}
+        {studioViews.map((item, i) => <button type="button" key={item.title} aria-pressed={active === i} onClick={() => { setInteracted(true); setActive(i); }}>0{i + 1} <span>{item.title}</span></button>)}
       </div>
       <button className="motion-control" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? "Resume motion" : "Pause motion"}</button>
     </div>
