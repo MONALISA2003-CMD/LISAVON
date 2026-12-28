@@ -12,6 +12,7 @@ const config: NextConfig = {
     return {
       beforeFiles: [
         ...["/api/inquiries", "/api/academy-interest", "/api/measure"].map(path => ({ source: path, destination: url.origin + path })),
+        { source: "/api/ready", destination: url.origin + "/api/ready" },
         { source: "/api/backend-ready", destination: url.origin + "/api/ready" }
       ]
     };

@@ -59,24 +59,6 @@ export function StudioHero() {
   </div>;
 }
 
-function CapabilityArt({ area }: { area: number }) {
-  return <div className={"cap-art cap-art-" + area} aria-hidden="true">
-    {area === 0 ? <>
-      <div className="art-node">Request</div><span className="art-connector" /><div className="art-node art-primary">AI review</div><span className="art-connector" /><div className="art-node">Action</div>
-    </> : area === 1 ? <>
-      <div className="art-browser"><i /><b /><b /></div>
-      <div className="art-phone"><i /><b /><b /></div>
-      <div className="art-dashboard"><i /><b /><b /><b /></div>
-      <span className="art-label">Web · Mobile · Systems</span>
-    </> : <>
-      <div className="art-search">Search <i /></div>
-      <div className="art-social"><i /><b /><b /></div>
-      <div className="art-growth"><svg viewBox="0 0 100 50" fill="none"><path d="M2 44 C20 43 23 27 42 31 S70 15 98 5" stroke="currentColor" strokeWidth="3" /></svg></div>
-      <span className="art-label">Search · Social · Ads</span>
-    </>}
-  </div>;
-}
-
 function PreviewSurface({ kind, value, label, scenario, step }: { kind: string; value: string; label: string; scenario: string; step: number }) {
   const mobile = kind === "mobile-apps";
   const document = kind === "rag-assistants";

@@ -43,7 +43,6 @@ export function ProcessLab({ area }: { area: number }) {
   const lab = labs[area] || labs[0];
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
-  useEffect(() => { setStep(0); setPlaying(false); }, [area]);
   useEffect(() => {
     if (!playing) return;
     const timer = window.setTimeout(() => {
