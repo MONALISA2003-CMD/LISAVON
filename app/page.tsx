@@ -3,6 +3,7 @@ import { Button, Eyebrow, Invitation } from "@/components/ui";
 import { CapabilityIndex, StudioHero } from "@/components/studio-visuals";
 import { WorkStudy } from "@/components/work-study";
 import { ServiceArtwork } from "@/components/service-artwork";
+import { ServiceFinder } from "@/components/service-finder";
 import { examples } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { insights } from "@/lib/insights";
@@ -28,6 +29,7 @@ export default function Home() {
         <ServiceArtwork key="digital" study="digital" />
       ]} />
     </div></section>
+    <section className="section section-rule"><div className="wrap"><ServiceFinder /></div></section>
     <section className="section section-rule"><div className="wrap">
       <div className="section-heading"><div><Eyebrow>Solutions in practice</Eyebrow><h2>Explore the possibilities.</h2></div><Button href="/work" secondary>View Work</Button></div>
       <div className="card-grid">{examples.map((item, i) => <article className="service-card work-card" key={item.slug}>

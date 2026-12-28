@@ -26,3 +26,14 @@
   .lab-track button { font-size: 11px; }
 }
 .process-lab .eyebrow { color: #405876; }
+.service-finder { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 20px 40px; background: #F0E9DD; border: 1px solid #D4C9B8; border-radius: 12px; padding: clamp(22px,4vw,54px); }
+.service-finder h2 { font: 400 clamp(32px,4vw,58px)/1.05 Georgia,serif; letter-spacing: -.04em; margin: 8px 0 14px; }
+.service-finder > div:first-child > p:not(.eyebrow) { color: #475564; max-width: 44ch; }
+.finder-options { display: flex; flex-wrap: wrap; align-content: start; gap: 8px; }
+.finder-options button { background: #FBF9F3; border: 1px solid #B9C2BC; border-radius: 20px; padding: 8px 14px; color: #304438; font-size: 14px; }
+.finder-options button[aria-pressed="true"] { background: #30483B; border-color: #30483B; color: #fff; }
+.finder-result { grid-column: 1 / -1; border-top: 1px solid #C8BDAE; padding-top: 20px; }
+.finder-result h3 { font: 400 clamp(24px,3vw,40px)/1.2 Georgia,serif; margin: 8px 0; }
+.finder-result p { max-width: 65ch; }
+@media (max-width: 760px) { .service-finder { grid-template-columns: 1fr; } }
+.service-finder .eyebrow { color: #405876; }
