@@ -9,6 +9,7 @@ import "./studies.css";
 import "./experience.css";
 import "./showroom.css";
 import "./walkthrough.css";
+import "./spatial-showroom.css";
 
 const siteUrl = process.env.SITE_URL;
 export const metadata: Metadata = {
